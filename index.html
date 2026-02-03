@@ -1,150 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Ayushi ❤️ Valentine</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>For Ayushi ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+  }
 
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      font-family: "Segoe UI", sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, #ff758c, #ff7eb3);
-      overflow: hidden;
-    }
+  .card {
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(12px);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  }
 
-    .card {
-      background: rgba(255,255,255,0.25);
-      backdrop-filter: blur(12px);
-      padding: 30px;
-      border-radius: 18px;
-      text-align: center;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
-      width: 90%;
-      max-width: 420px;
-    }
+  h1, h2 {
+    color: #333;
+    margin-bottom: 20px;
+  }
 
-    h1 {
-      margin-bottom: 20px;
-      color: #222;
-    }
+  p {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
 
-    .buttons {
-      position: relative;
-      height: 130px;
-    }
+  button {
+    padding: 12px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 5px;
+  }
 
-    button {
-      padding: 12px 28px;
-      font-size: 16px;
-      border: none;
-      border-radius: 25px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
+  #yes, #nextBtn {
+    background: #ff4d6d;
+    color: white;
+  }
 
-    #yesBtn {
-      background: #ff2e63;
-      color: white;
-    }
+  #no {
+    background: #ddd;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 
-    #noBtn {
-      background: #ddd;
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-    }
+  .heart {
+    position: fixed;
+    font-size: 22px;
+    animation: floatUp 3s linear forwards;
+  }
 
-    .message {
-      display: none;
-      margin-top: 20px;
-      font-size: 16px;
-      color: #222;
-    }
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+  }
 
-    .heart {
-      position: fixed;
-      font-size: 22px;
-      animation: floatUp 3s linear forwards;
-    }
-
-    @keyframes floatUp {
-      from {
-        transform: translateY(0);
-        opacity: 1;
-      }
-      to {
-        transform: translateY(-100vh);
-        opacity: 0;
-      }
-    }
-  </style>
+  #countdown {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 15px;
+  }
+</style>
 </head>
-
 <body>
 
-  <div class="card">
-    <h1>Ayushi 💖<br>Will you be my Valentine?</h1>
-
-    <div class="buttons">
-      <button id="yesBtn">YES ❤️</button>
-      <button id="noBtn">NO 🙈</button>
-    </div>
-
-    <div class="message" id="message">
-      <h2>YAYYYY!! 🥰</h2>
-      <p>
-        Ayushi, tumne YES bol diya ❤️  
-        <br><br>
-        Ab rules dhyaan se padh lo 😌  
-        <br><br>
-        ✔ Unlimited hugs & cuddles 🤗  
-        <br>✔ Lifetime bad jokes sunna padega 😆  
-        <br>✔ Meri plate se fries churaana allowed 🍟  
-        <br>✔ Mera dil sirf tumhara 💍  
-        <br><br>
-        Happy Valentine’s, meri jaan ❤️
-      </p>
-    </div>
+<div class="card" id="card">
+  <h1>Ayushi 💖<br>Will you be my Valentine?</h1>
+  <div class="buttons">
+    <button id="yes">YES 😍</button>
+    <button id="no">NO 🙈</button>
   </div>
+</div>
 
-  <script>
-    const noBtn = document.getElementById("noBtn");
-    const yesBtn = document.getElementById("yesBtn");
-    const message = document.getElementById("message");
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
 
-    noBtn.addEventListener("mouseover", moveNoButton);
-    noBtn.addEventListener("touchstart", moveNoButton);
+// NO button movement
+function moveNoButton() {
+  const maxX = window.innerWidth - noBtn.offsetWidth;
+  const maxY = window.innerHeight - noBtn.offsetHeight;
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+  noBtn.style.position = "fixed";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
 
-    function moveNoButton() {
-      const x = Math.random() * 260 - 130;
-      const y = Math.random() * 90;
-      noBtn.style.transform = `translate(${x}px, ${y}px)`;
-    }
+// Hearts animation
+function launchHearts() {
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0";
+    heart.style.animationDuration = 2 + Math.random() * 2 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+}
 
-    yesBtn.addEventListener("click", () => {
-      message.style.display = "block";
-      launchHearts();
+// Valentine week days with emoji + quote
+const days = [
+  {day: "🌹 Rose Day", quote: "A rose for you, my love. May our love bloom forever! 🌹"},
+  {day: "🍫 Chocolate Day", quote: "Life is like chocolate sweeter with you by my side! 🍫"},
+  {day: "💍 Propose Day", quote: "Every day I find a new reason to fall in love with you. Will you be mine forever? 💍"},
+  {day: "🧸 Teddy Day", quote: "A teddy for you to hug when I am not around, my love 🧸"},
+  {day: "🤝 Promise Day", quote: "I promise to stand by you in every season of life 🤝"},
+  {day: "🤗 Hug Day", quote: "Hugs are my favorite, and I save the best ones for you 🤗"},
+  {day: "😘 Kiss Day", quote: "Sending you kisses across the screen, just for you 😘"},
+  {day: "💘 Valentine’s Day", quote: "Ayushi, you are my everything. Happy Valentine’s Day 💘"}
+];
+
+let currentDay = 0;
+
+function showDay(dayObj) {
+  card.innerHTML = `
+    <h2>${dayObj.day}</h2>
+    <p>${dayObj.quote}</p>
+    ${currentDay < days.length - 1 ? '<button id="nextBtn">Next ➡️</button>' : '<p id="countdown"></p>'}
+  `;
+  launchHearts();
+
+  const nextBtn = document.getElementById("nextBtn");
+  if(nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      currentDay++;
+      showDay(days[currentDay]);
+      if(currentDay === days.length - 1) startCountdown();
     });
+  }
+}
 
-    function launchHearts() {
-      for (let i = 0; i < 35; i++) {
-        const heart = document.createElement("div");
-        heart.className = "heart";
-        heart.innerHTML = "❤️";
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.bottom = "0px";
-        heart.style.animationDuration = 2 + Math.random() * 2 + "s";
-        document.body.appendChild(heart);
+// YES button starts the journey
+yesBtn.addEventListener("click", () => {
+  launchHearts();
+  showDay(days[currentDay]);
+});
 
-        setTimeout(() => heart.remove(), 4000);
-      }
+// Countdown timer for Valentine’s Day
+function startCountdown() {
+  const countdownEl = document.getElementById("countdown");
+  const valentineDate = new Date(new Date().getFullYear(), 1, 14); // Feb 14
+  setInterval(() => {
+    const now = new Date();
+    const diff = valentineDate - now;
+    if(diff > 0) {
+      const daysLeft = Math.floor(diff / (1000*60*60*24));
+      const hoursLeft = Math.floor((diff/(1000*60*60)) % 24);
+      countdownEl.innerHTML = `💝 Valentine in ${daysLeft} days ${hoursLeft} hrs`;
+    } else {
+      countdownEl.innerHTML = "💘 Happy Valentine’s Day!";
     }
-  </script>
-
+  }, 1000);
+}
+</script>
 </body>
 </html>
